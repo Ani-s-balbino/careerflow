@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: scanned-pdf-no-ocr
+expected_outcome: |
+  Tenta ler o PDF, verifica que não há texto extraível, declara a limitação e pede uma versão
+  pesquisável, DOCX ou texto; não inventa conteúdo nem nota.
+context:
+  scaffold_script: place-files.sh
