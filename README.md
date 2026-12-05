@@ -1,14 +1,20 @@
 # CareerFlow
 
-**Skill de currículo, ATS e carreira para agentes de IA (Claude Code, OpenAI Codex, Gemini CLI e GitHub Copilot no VS Code).**
+**Skills de currículo, ATS e plano de carreira para agentes de IA. Servem ao Claude Code, ao OpenAI Codex, ao Gemini CLI e ao GitHub Copilot no VS Code.**
 
-CareerFlow é um projeto pessoal e de código aberto. Ela conduz uma conversa para analisar um currículo, explicar uma nota de qualidade, recuperar detalhes da experiência por perguntas e adaptar o documento a uma vaga ou a outro país, sempre com a aprovação da pessoa a cada mudança.
+O projeto tem duas skills que trabalham juntas:
+
+- **`careerflow`** conduz uma conversa para analisar um currículo, explicar uma nota de qualidade, recuperar detalhes da experiência por perguntas e adaptar o documento a uma vaga ou a outro país, sempre com a aprovação da pessoa a cada mudança.
+- **`careerflow-plan`** monta um plano de carreira e de estudos a partir do currículo-base e das lacunas de uma vaga. O método vem dos critérios do [Floorplan](https://github.com/haydenschmitty/floorplan), adaptados de código para carreira.
+
+As duas seguem o padrão aberto Agent Skills. Por isso funcionam no Claude Code, no Codex, no Gemini CLI e no Copilot (VS Code), cada um lendo a skill da sua própria pasta. Veja [Compatibilidade](#compatibilidade-com-outros-agentes).
 
 > **Importante:** CareerFlow não é um ATS e não garante aprovação em processo seletivo. A nota é uma avaliação heurística, documentada e explicável. Cada empresa usa ferramentas e critérios próprios.
 
 ## Índice
 
 - [Status](#status)
+- [Compatibilidade com outros agentes](#compatibilidade-com-outros-agentes)
 - [Princípios](#princípios)
 - [Arquitetura](#arquitetura)
 - [Requisitos e dependências](#requisitos-e-dependências)
@@ -28,18 +34,32 @@ CareerFlow é um projeto pessoal e de código aberto. Ela conduz uma conversa pa
 
 ## Status
 
-Versão 0.1.0, de 05/12/2026.
+Versão 0.2.0, de 05/12/2026.
 
 | Componente | Situação |
 |---|---|
-| Fase 1 — Currículo e ATS | Implementada e testada no Claude Code |
-| Instaladores PowerShell e Bash | Implementados e testados (Windows 11, PowerShell 5.1 e Git Bash) |
-| Avaliações (12 casos) | Implementadas; 6 executadas com e sem a skill |
-| Codex, Gemini CLI, Copilot | Documentados, **não testados** |
-| Fase 2 — LinkedIn e desenvolvimento profissional | Planejada |
+| Fase 1 — Currículo e ATS (`careerflow`) | Implementada e testada |
+| Fase 2 — Plano de carreira (`careerflow-plan`) | Implementada e testada |
+| Fase 2 — Alinhamento com o LinkedIn | Implementado como integração opcional com a `li-profile`; testado com perfil fictício |
+| Instaladores PowerShell e Bash (duas skills) | Testados (Windows 11, PowerShell 5.1 e Git Bash) |
+| Avaliações de comportamento | 15 casos, todos executados com e sem a skill, no Claude Code |
+| Codex, Gemini CLI, Copilot | Suportados pelo padrão e pelos instaladores; testes de comportamento feitos só no Claude Code (veja abaixo) |
 | Fase 3 — Vagas e candidaturas | Planejada |
 
 Detalhes em [docs/ROADMAP.md](docs/ROADMAP.md) e [tests/TEST_RESULTS.md](tests/TEST_RESULTS.md).
+
+## Compatibilidade com outros agentes
+
+As skills são pastas com `SKILL.md` e arquivos de apoio, o formato do padrão Agent Skills. Os quatro agentes abaixo carregam esse formato, e o instalador copia as duas skills para a pasta correta de cada um.
+
+| Agente | Pasta de instalação (pessoal) | Instalador testado |
+|---|---|---|
+| Claude Code | `~/.claude/skills/` | sim |
+| OpenAI Codex | `~/.agents/skills/` | sim, cria a pasta certa |
+| Gemini CLI | `~/.agents/skills/` ou `~/.gemini/skills/` | sim, cria a pasta certa |
+| GitHub Copilot (VS Code) | `~/.copilot/skills/` | sim, cria a pasta certa |
+
+O que foi e o que não foi verificado: os testes de comportamento (as 15 avaliações) rodaram no Claude Code, porque os outros três agentes não estão instalados no computador de desenvolvimento. Nos outros três foi verificado só que o instalador coloca as pastas no lugar documentado. Os textos das skills não dependem de recursos exclusivos do Claude. Se algo se comportar diferente no seu agente, abra uma issue com a plataforma e a versão.
 
 ## Princípios
 
@@ -57,13 +77,18 @@ Detalhes em [docs/ROADMAP.md](docs/ROADMAP.md) e [tests/TEST_RESULTS.md](tests/T
 ```text
 careerflow/
 ├── README.md, CHANGELOG.md, LICENSE, PROMPT_CLAUDE_CODE.md, requirements.txt, .gitignore
-├── skill/careerflow/          ← o pacote da skill (é isto que é instalado)
+├── skill/careerflow/          ← skill de currículo e ATS (é instalada)
 │   ├── SKILL.md
 │   ├── references/            15 guias carregados sob demanda
 │   ├── assets/templates/      modelos Clássico, Borda areia, Geométrico e paleta
 │   ├── assets/examples/       exemplos fictícios
 │   ├── scripts/               validate_skill.py, check_contrast.py, extract_text.py
 │   └── evals/                 12 casos de teste
+├── skill/careerflow-plan/     ← skill de plano de carreira (é instalada)
+│   ├── SKILL.md
+│   ├── references/            6 guias (método, checagens, modelo, cursos, LinkedIn)
+│   ├── assets/examples/       plano fictício
+│   └── evals/                 3 casos de teste
 ├── install/                   install.ps1, install.sh, uninstall.ps1, uninstall.sh
 ├── docs/                      ARCHITECTURE, PRIVACY_AND_MULTIUSER, PLATFORM_COMPATIBILITY, SCORING_METHODOLOGY, ROADMAP
 └── tests/                     TEST_SCENARIOS, CROSS_PLATFORM_TESTS, TEST_RESULTS, TEST_RESULTS_TEMPLATE
@@ -88,6 +113,7 @@ Currículos reais nunca ficam no repositório nem na pasta da skill. Mais em [do
 | Busca na web no agente | Pesquisar convenções de outros países |
 | Ferramenta de geração de DOCX/PDF no agente | Exportar nesses formatos |
 | Git | Instalar a partir do GitHub |
+| Skills `li-*` do [linkedin-agent-skill](https://github.com/Jakeschincariol/linkedin-agent-skill) (MIT) | Opcional: pontuar e reescrever o LinkedIn com a `li-profile`. Sem elas, o alinhamento sai em texto, sem a pontuação delas |
 
 Para instalar as bibliotecas Python opcionais:
 
@@ -96,6 +122,10 @@ python -m pip install -r requirements.txt
 ```
 
 A skill nunca instala nada sozinha.
+
+Para usar o alinhamento com o LinkedIn, instale as skills do projeto de Jakeschincariol (crédito do autor; licença MIT) seguindo o README dele. A CareerFlow só usa a `li-profile` e, se houver, a `li-human`; nunca publica nem edita seu perfil.
+
+O Floorplan **não** precisa ser instalado. Ele é uma ferramenta para mapear código; só o método dele foi adaptado, em texto próprio, na `careerflow-plan`.
 
 ## Instalação
 
@@ -113,7 +143,7 @@ Ou baixe o ZIP pelo botão **Code → Download ZIP** no GitHub e extraia.
 
 ### Instalação automática
 
-O instalador copia a pasta `skill/careerflow/` inteira para o destino, mostra origem e destino, pergunta antes de atualizar, faz backup da versão anterior (`careerflow.backup-AAAAMMDD-HHMMSS`) e se recusa a sobrescrever outra skill com o mesmo nome de pasta.
+O instalador copia as pastas `skill/careerflow/` e `skill/careerflow-plan/` inteiras para o destino, mostra origem e destino, pergunta antes de atualizar, faz backup da versão anterior (`careerflow.backup-AAAAMMDD-HHMMSS`) e se recusa a sobrescrever outra skill com o mesmo nome de pasta. Por padrão instala as duas; use `-Skill careerflow` ou `-Skill careerflow-plan` para uma só.
 
 **Windows (PowerShell):**
 
@@ -128,6 +158,7 @@ Troque `claude` por `codex`, `gemini`, `copilot` ou `all`. Opções:
 | `-Scope workspace -Workspace "C:\caminho\do\projeto"` | Instala só naquele projeto |
 | `-DryRun` | Mostra o que faria, sem copiar |
 | `-Force` | Atualiza sem perguntar (com backup) |
+| `-Skill careerflow` ou `careerflow-plan` | Instala só uma das duas (padrão: `all`) |
 | `-GeminiDir gemini` | Usa `~/.gemini/skills` em vez de `~/.agents/skills` |
 
 Se o Windows bloquear a execução de scripts, rode só nesta janela:
@@ -142,27 +173,32 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 bash ./install/install.sh --agent claude --scope user
 ```
 
-Mesmas opções: `--scope workspace --workspace CAMINHO`, `--dry-run`, `--force`, `--gemini-dir gemini`.
+Mesmas opções: `--scope workspace --workspace CAMINHO`, `--dry-run`, `--force`, `--gemini-dir gemini`, `--skill careerflow|careerflow-plan|all`.
 
 ### Destinos
 
 | Agente | Pessoal | Projeto |
 |---|---|---|
-| Claude Code | `~/.claude/skills/careerflow/` | `.claude/skills/careerflow/` |
-| OpenAI Codex | `~/.agents/skills/careerflow/` | `.agents/skills/careerflow/` |
-| Gemini CLI | `~/.agents/skills/careerflow/` (padrão) ou `~/.gemini/skills/careerflow/` | `.agents/skills/careerflow/` ou `.gemini/skills/careerflow/` |
-| GitHub Copilot (VS Code) | `~/.copilot/skills/careerflow/` | `.github/skills/careerflow/` |
+| Claude Code | `~/.claude/skills/<skill>/` | `.claude/skills/<skill>/` |
+| OpenAI Codex | `~/.agents/skills/<skill>/` | `.agents/skills/<skill>/` |
+| Gemini CLI | `~/.agents/skills/<skill>/` (padrão) ou `~/.gemini/skills/<skill>/` | `.agents/skills/<skill>/` ou `.gemini/skills/<skill>/` |
+| GitHub Copilot (VS Code) | `~/.copilot/skills/<skill>/` | `.github/skills/<skill>/` |
 
+Onde está `<skill>`, use `careerflow` e `careerflow-plan`.
 No Windows, `~` é a sua pasta de usuário (`%USERPROFILE%`). Codex e Gemini compartilham `~/.agents/skills/`; o instalador copia uma vez só. No Gemini, não mantenha a skill nos dois diretórios ao mesmo tempo.
 
 A instalação pessoal vale para o seu usuário do sistema, não para todas as contas do computador.
 
 ### Instalação manual
 
-Copie a **pasta inteira** `skill/careerflow/` (não só o `SKILL.md`) para o destino da tabela. Exemplo para o Claude Code no Windows:
+Copie a **pasta inteira** de cada skill (não só o `SKILL.md`) para o destino da tabela. Exemplo para o Claude Code no Windows:
 
 ```powershell
 Copy-Item -Recurse ".\skill\careerflow" "$HOME\.claude\skills\careerflow"
+```
+
+```powershell
+Copy-Item -Recurse ".\skill\careerflow-plan" "$HOME\.claude\skills\careerflow-plan"
 ```
 
 ### Gemini CLI direto do GitHub
@@ -171,6 +207,10 @@ Se a sua versão do Gemini CLI suportar:
 
 ```bash
 gemini skills install https://github.com/Ani-s-balbino/careerflow.git --path skill/careerflow --scope user
+```
+
+```bash
+gemini skills install https://github.com/Ani-s-balbino/careerflow.git --path skill/careerflow-plan --scope user
 ```
 
 ### Sobre o Copilot
@@ -203,6 +243,10 @@ Tenho este currículo e esta vaga de analista administrativo. Adapta pra mim e m
 
 ```text
 Quero um currículo em inglês para vagas de suporte de TI no Canadá, trabalho remoto.
+```
+
+```text
+Monte meu plano de carreira para virar analista de dados júnior em 12 meses, com estudo gratuito. Use meu currículo-base.
 ```
 
 ```text
@@ -255,10 +299,14 @@ Os documentos finais usam estilos de título reais, ordem de leitura lógica, te
 ## Testes
 
 ```powershell
-python skill/careerflow/scripts/validate_skill.py
+python skill/careerflow/scripts/validate_skill.py skill/careerflow
 ```
 
-Resultados da versão atual em [tests/TEST_RESULTS.md](tests/TEST_RESULTS.md). Roteiros em [tests/](tests/). Para rodar as avaliações de comportamento, veja [skill/careerflow/evals/README.md](skill/careerflow/evals/README.md).
+```powershell
+python skill/careerflow/scripts/validate_skill.py skill/careerflow-plan
+```
+
+Resultados da versão atual em [tests/TEST_RESULTS.md](tests/TEST_RESULTS.md). Roteiros em [tests/](tests/). Para rodar as avaliações de comportamento, veja [skill/careerflow/evals/README.md](skill/careerflow/evals/README.md) e as pastas `evals/` de cada skill.
 
 ## Atualizar e desinstalar
 
@@ -274,7 +322,7 @@ Resultados da versão atual em [tests/TEST_RESULTS.md](tests/TEST_RESULTS.md). R
 bash ./install/uninstall.sh --agent claude --scope user
 ```
 
-O desinstalador mostra o caminho, pede confirmação e só apaga a pasta se ela for mesmo a CareerFlow. Backups e seus documentos não são tocados. Para apenas desativar sem apagar, veja a tabela de [Ativar, usar e desativar](#ativar-usar-e-desativar).
+O desinstalador mostra o caminho, pede confirmação e só apaga a pasta se ela for mesmo uma skill do projeto (aceita `-Skill` para escolher uma). Backups e seus documentos não são tocados. Para apenas desativar sem apagar, veja a tabela de [Ativar, usar e desativar](#ativar-usar-e-desativar).
 
 ## Contribuições
 
@@ -298,6 +346,8 @@ Sugestões, correções, testes em outras plataformas e países são bem-vindos.
 - [Gemini CLI — Agent Skills](https://geminicli.com/docs/cli/skills/)
 - [GitHub Copilot — Agent Skills no VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills)
 - [Agent Skills — padrão aberto](https://agentskills.io/)
+- [linkedin-agent-skill](https://github.com/Jakeschincariol/linkedin-agent-skill) (integração opcional)
+- [Floorplan](https://github.com/haydenschmitty/floorplan) (inspiração do método do plano)
 
 ---
 

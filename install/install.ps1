@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  Instala a skill CareerFlow copiando skill/careerflow/ para o diretório do agente escolhido.
+  Instala as skills do projeto CareerFlow (careerflow e careerflow-plan), copiando cada pasta de skill/ para o diretório do agente escolhido.
 
 .DESCRIPTION
   Não usa links simbólicos, não instala dependências e não sobrescreve sem confirmação.
@@ -17,6 +17,9 @@
 
 .PARAMETER GeminiDir
   agents (padrão, ~/.agents/skills, compartilhado com Codex) | gemini (~/.gemini/skills)
+
+.PARAMETER Skill
+  careerflow | careerflow-plan | all (padrão: instala as duas skills do projeto)
 
 .PARAMETER Force
   Atualiza instalações existentes sem perguntar (o backup continua sendo feito).
@@ -35,20 +38,23 @@ param(
     [ValidateSet('user', 'workspace')][string]$Scope = 'user',
     [string]$Workspace,
     [ValidateSet('agents', 'gemini')][string]$GeminiDir = 'agents',
+    [ValidateSet('careerflow', 'careerflow-plan', 'all')][string]$Skill = 'all',
     [switch]$Force,
     [switch]$DryRun
 )
 
 $ErrorActionPreference = 'Stop'
-$SkillName = 'careerflow'
-$Source = Join-Path (Split-Path -Parent $PSScriptRoot) (Join-Path 'skill' $SkillName)
-$Required = @('SKILL.md', 'references', 'assets', 'scripts')
+$Root = Split-Path -Parent $PSScriptRoot
+$SkillNames = if ($Skill -eq 'all') { @('careerflow', 'careerflow-plan') } else { @($Skill) }
+$Required = @('SKILL.md', 'references')
 
 function Write-Info($msg) { Write-Host $msg }
 function Fail($msg) { Write-Host "ERRO: $msg" -ForegroundColor Red; exit 1 }
 
-foreach ($item in $Required) {
-    if (-not (Test-Path -LiteralPath (Join-Path $Source $item))) { Fail "pacote incompleto: falta '$item' em $Source" }
+foreach ($sn in $SkillNames) {
+    foreach ($item in $Required) {
+        if (-not (Test-Path -LiteralPath (Join-Path $Root "skill\$sn\$item"))) { Fail "pacote incompleto: falta '$item' em skill\$sn" }
+    }
 }
 
 if ($Scope -eq 'workspace') {
@@ -78,6 +84,9 @@ function Get-Target([string]$name) {
 }
 
 $agents = if ($Agent -eq 'all') { @('claude', 'codex', 'gemini', 'copilot') } else { @($Agent) }
+$failures = 0
+foreach ($SkillName in $SkillNames) {
+$Source = Join-Path $Root "skill\$SkillName"
 # Codex e Gemini podem apontar para a mesma pasta (~/.agents/skills); instala uma vez só.
 $targets = [ordered]@{}
 foreach ($a in $agents) {
@@ -85,8 +94,9 @@ foreach ($a in $agents) {
     if ($targets.Contains($dir)) { $targets[$dir] += ", $a" } else { $targets[$dir] = $a }
 }
 
+Write-Info ""
+Write-Info "== Skill: $SkillName =="
 Write-Info "Origem: $Source"
-$failures = 0
 foreach ($dest in $targets.Keys) {
     Write-Info ""
     Write-Info "Destino ($($targets[$dest])): $dest"
@@ -96,12 +106,12 @@ foreach ($dest in $targets.Keys) {
             $failures++; continue
         }
         $head = Get-Content -LiteralPath (Join-Path $dest 'SKILL.md') -TotalCount 5 -Encoding UTF8
-        if (-not ($head -match '^name:\s*careerflow\s*$')) {
-            Write-Host "  Já existe outra skill nesta pasta (name diferente de careerflow). Não vou sobrescrever." -ForegroundColor Yellow
+        if (-not ($head -match "^name:\s*$([regex]::Escape($SkillName))\s*$")) {
+            Write-Host "  Já existe outra skill nesta pasta (name diferente de $SkillName). Não vou sobrescrever." -ForegroundColor Yellow
             $failures++; continue
         }
         if (-not $Force -and -not $DryRun) {
-            $answer = Read-Host "  Já existe uma CareerFlow instalada aqui. Atualizar (com backup)? [s/N]"
+            $answer = Read-Host "  Já existe $SkillName instalada aqui. Atualizar (com backup)? [s/N]"
             if ($answer -notmatch '^(s|sim|y|yes)$') { Write-Info "  Ignorado."; continue }
         }
         $backup = "$dest.backup-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
@@ -125,8 +135,9 @@ foreach ($dest in $targets.Keys) {
         $failures++
     }
 }
+}
 
 Write-Info ""
 if ($failures -gt 0) { Write-Host "Concluído com $failures problema(s)." -ForegroundColor Yellow; exit 1 }
-Write-Info "Concluído. Recarregue ou reinicie o agente para ver a skill (veja o README)."
+Write-Info "Concluído. Recarregue ou reinicie o agente para ver as skills (veja o README)."
 exit 0

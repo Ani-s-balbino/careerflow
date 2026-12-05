@@ -4,12 +4,13 @@
 Uso:
     python validate_skill.py [caminho/da/skill]
 
-Sem argumento, valida a pasta acima de scripts/ (a própria skill).
+Sem argumento, valida a pasta acima de scripts/ (a própria skill). Para validar a skill
+companheira: python validate_skill.py ../careerflow-plan
 Usa apenas a biblioteca padrão do Python 3.8+.
 
 O que verifica:
   - SKILL.md existe e tem frontmatter YAML com name e description;
-  - name é "careerflow" e description tem tamanho razoável;
+  - name é igual ao nome da pasta ("careerflow" ou "careerflow-plan") e description tem tamanho razoável;
   - SKILL.md tem menos de 500 linhas;
   - arquivos esperados existem;
   - links relativos em Markdown apontam para arquivos existentes;
@@ -37,6 +38,16 @@ def _utf8_output() -> None:
                 stream.reconfigure(encoding="utf-8")
             except (ValueError, OSError):
                 pass
+
+PLAN_EXPECTED_FILES = [
+    "SKILL.md",
+    "references/PLAN_METHOD.md",
+    "references/PLAN_TEMPLATE.md",
+    "references/CAREER_HEALTH_CHECKS.md",
+    "references/RESOURCES_AND_COURSES.md",
+    "references/LINKEDIN_ALIGNMENT.md",
+    "assets/examples/fictional-career-plan.md",
+]
 
 EXPECTED_FILES = [
     "SKILL.md",
@@ -68,6 +79,8 @@ EXPECTED_FILES = [
     "scripts/extract_text.py",
     "evals/README.md",
 ]
+
+KNOWN_SKILLS = {"careerflow": EXPECTED_FILES, "careerflow-plan": PLAN_EXPECTED_FILES}
 
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 PERSONAL_PATH_RE = re.compile(
@@ -111,6 +124,10 @@ def main() -> int:
     root = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
     errors: list[str] = []
     warnings: list[str] = []
+    skill_name = root.name
+    if skill_name not in KNOWN_SKILLS:
+        print(f"ERRO: pasta '{skill_name}' não é uma skill conhecida do projeto ({', '.join(KNOWN_SKILLS)}).")
+        return 1
 
     skill_md = root / "SKILL.md"
     if not skill_md.is_file():
@@ -122,8 +139,8 @@ def main() -> int:
     if fm is None:
         errors.append("SKILL.md sem frontmatter YAML válido (--- no início e no fim).")
     else:
-        if fm.get("name") != "careerflow":
-            errors.append(f"name deve ser 'careerflow' (encontrado: {fm.get('name')!r}).")
+        if fm.get("name") != skill_name:
+            errors.append(f"name deve ser '{skill_name}' (encontrado: {fm.get('name')!r}).")
         desc = fm.get("description", "")
         if not desc:
             errors.append("description ausente.")
@@ -138,7 +155,7 @@ def main() -> int:
     if n_lines > 500:
         warnings.append(f"SKILL.md tem {n_lines} linhas; o recomendado é ficar abaixo de 500.")
 
-    for rel in EXPECTED_FILES:
+    for rel in KNOWN_SKILLS[skill_name]:
         if not (root / rel).is_file():
             errors.append(f"arquivo esperado ausente: {rel}")
 
@@ -188,7 +205,7 @@ def main() -> int:
             if "fict" not in content.lower() and d.name == "examples":
                 warnings.append(f"{rel} não se identifica como fictício.")
 
-    print(f"CareerFlow — validação de {root}")
+    print(f"CareerFlow — validação de {root} ({skill_name})")
     print(f"  arquivos Markdown verificados: {len(md_files)}")
     for w in warnings:
         print(f"  AVISO: {w}")
