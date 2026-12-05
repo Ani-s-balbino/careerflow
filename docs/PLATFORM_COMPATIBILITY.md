@@ -1,15 +1,15 @@
 # Compatibilidade entre plataformas
 
-Data da revisão: 05/12/2026. Os comandos abaixo vêm do material de referência do projeto e da documentação oficial citada no fim. **Somente o Claude Code foi testado de fato** (veja `tests/TEST_RESULTS.md`). Para as outras plataformas, confira a documentação da versão instalada antes de confiar nos comandos.
+Data da revisão: 05/12/2026. Os comandos abaixo vêm do material de referência do projeto e da documentação oficial citada no fim. As skills (`careerflow` e `careerflow-plan`) servem às quatro plataformas pelo padrão Agent Skills. O comportamento foi testado no Claude Code; nas outras três foi verificado só o instalador (veja `tests/TEST_RESULTS.md`). Confira a documentação da versão instalada antes de confiar nos comandos.
 
 ## Diretórios
 
 | Plataforma | Pessoal (usuário) | Projeto | Testado |
 |---|---|---|---|
-| Claude Code | `~/.claude/skills/careerflow/` | `.claude/skills/careerflow/` | Sim (Windows 11) |
-| OpenAI Codex | `~/.agents/skills/careerflow/` | `.agents/skills/careerflow/` | Não |
-| Gemini CLI | `~/.agents/skills/careerflow/` ou `~/.gemini/skills/careerflow/` | `.agents/skills/careerflow/` ou `.gemini/skills/careerflow/` | Não |
-| GitHub Copilot (VS Code) | `~/.copilot/skills/careerflow/` | `.github/skills/careerflow/` | Não |
+| Claude Code | `~/.claude/skills/<skill>/` | `.claude/skills/<skill>/` | Sim (Windows 11) |
+| OpenAI Codex | `~/.agents/skills/<skill>/` | `.agents/skills/<skill>/` | Não |
+| Gemini CLI | `~/.agents/skills/<skill>/` ou `~/.gemini/skills/<skill>/` | `.agents/skills/<skill>/` ou `.gemini/skills/<skill>/` | Não |
+| GitHub Copilot (VS Code) | `~/.copilot/skills/<skill>/` | `.github/skills/<skill>/` | Não |
 
 No Windows, `~` é `%USERPROFILE%` (por exemplo, `C:\Users\<seu-usuário>`).
 

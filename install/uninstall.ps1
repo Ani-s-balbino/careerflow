@@ -1,10 +1,10 @@
 ﻿<#
 .SYNOPSIS
-  Remove somente a pasta careerflow do diretório de skills do agente escolhido.
+  Remove somente as pastas careerflow e careerflow-plan do diretório de skills do agente escolhido.
 
 .DESCRIPTION
   Mostra o caminho exato e pede confirmação. Só apaga a pasta se o SKILL.md dela
-  tiver name: careerflow. Nunca apaga a pasta skills/ nem nada fora de careerflow/.
+  tiver o name esperado. Nunca apaga a pasta skills/ nem nada fora de careerflow/ e careerflow-plan/.
   Backups criados pelo instalador (careerflow.backup-*) não são apagados.
 
 .EXAMPLE
@@ -16,12 +16,13 @@ param(
     [ValidateSet('user', 'workspace')][string]$Scope = 'user',
     [string]$Workspace,
     [ValidateSet('agents', 'gemini')][string]$GeminiDir = 'agents',
+    [ValidateSet('careerflow', 'careerflow-plan', 'all')][string]$Skill = 'all',
     [switch]$Yes,
     [switch]$DryRun
 )
 
 $ErrorActionPreference = 'Stop'
-$SkillName = 'careerflow'
+$SkillNames = if ($Skill -eq 'all') { @('careerflow', 'careerflow-plan') } else { @($Skill) }
 
 if ($Scope -eq 'workspace') {
     if (-not $Workspace) { Write-Host "ERRO: -Scope workspace exige -Workspace." -ForegroundColor Red; exit 1 }
@@ -39,16 +40,17 @@ function Get-Target([string]$name) {
 }
 
 $agents = if ($Agent -eq 'all') { @('claude', 'codex', 'gemini', 'copilot') } else { @($Agent) }
-$dirs = $agents | ForEach-Object { Join-Path (Get-Target $_) $SkillName } | Select-Object -Unique
+$dirs = @(foreach ($sn in $SkillNames) { foreach ($a in $agents) { Join-Path (Get-Target $a) $sn } }) | Select-Object -Unique
 $failures = 0
 foreach ($dest in $dirs) {
     Write-Host ""
     Write-Host "Pasta: $dest"
     if (-not (Test-Path -LiteralPath $dest)) { Write-Host "  Não instalada aqui."; continue }
-    if ((Split-Path -Leaf $dest) -ne $SkillName) { Write-Host "  Caminho inesperado. Nada feito." -ForegroundColor Red; $failures++; continue }
+    $SkillName = Split-Path -Leaf $dest
+    if ($SkillNames -notcontains $SkillName) { Write-Host "  Caminho inesperado. Nada feito." -ForegroundColor Red; $failures++; continue }
     $skillMd = Join-Path $dest 'SKILL.md'
-    if (-not (Test-Path -LiteralPath $skillMd) -or -not ((Get-Content -LiteralPath $skillMd -TotalCount 5 -Encoding UTF8) -match '^name:\s*careerflow\s*$')) {
-        Write-Host "  A pasta não parece ser a CareerFlow. Nada feito." -ForegroundColor Yellow; $failures++; continue
+    if (-not (Test-Path -LiteralPath $skillMd) -or -not ((Get-Content -LiteralPath $skillMd -TotalCount 5 -Encoding UTF8) -match "^name:\s*$([regex]::Escape($SkillName))\s*$")) {
+        Write-Host "  A pasta não parece ser uma skill do projeto. Nada feito." -ForegroundColor Yellow; $failures++; continue
     }
     if ($DryRun) { Write-Host "  [simulação] removeria esta pasta."; continue }
     if (-not $Yes) {
