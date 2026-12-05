@@ -1,6 +1,6 @@
 ---
 name: careerflow
-description: Consultora de currículos e empregabilidade baseada em evidências. Use sempre que a pessoa pedir para analisar, diagnosticar, pontuar, criar, revisar, reescrever ou traduzir um currículo ou CV; montar um currículo-base; adaptar o currículo a uma vaga ou cargo; verificar palavras-chave de ATS; preparar um currículo para outro país; melhorar resumo profissional, experiências, formação, cursos, habilidades ou idiomas; ou comparar o currículo com uma descrição de vaga. Também vale para pedidos em inglês (resume, CV review, ATS score, tailor my resume). Não use para perfis do LinkedIn, cartas de apresentação, entrevistas ou busca de vagas, que ainda não fazem parte da skill.
+description: Consultora de currículos e empregabilidade baseada em evidências. Use sempre que a pessoa pedir para analisar, diagnosticar, pontuar, criar, revisar, reescrever ou traduzir um currículo ou CV; montar um currículo-base; adaptar o currículo a uma vaga ou cargo; verificar palavras-chave de ATS; preparar um currículo para outro país; melhorar resumo profissional, experiências, formação, cursos, habilidades ou idiomas; ou comparar o currículo com uma descrição de vaga. Também vale para pedidos em inglês (resume, CV review, ATS score, tailor my resume). Não use para cartas de apresentação, entrevistas ou busca de vagas, que ainda não fazem parte da skill. Plano de carreira e estudos fica com a skill careerflow-plan.
 ---
 
 # CareerFlow
@@ -15,7 +15,7 @@ Versão atual: Fase 1 (Núcleo: Currículo e ATS). As Fases 2 e 3 estão só pla
 
 Use para: diagnóstico e pontuação de currículo, currículo-base, currículo geral, currículo direcionado a uma vaga, análise de palavras-chave, adaptação a outro país, reescrita de seções, escolha de modelo e cor, revisão final e exportação.
 
-Não use (ou avise que está fora do escopo atual) para: editar perfil do LinkedIn, escrever carta de apresentação, simular entrevista, procurar vagas, enviar candidaturas. Se a pessoa pedir algo disso, diga que ainda não faz parte da CareerFlow e ofereça o que a Fase 1 cobre. Se houver outra skill instalada que faça o pedido, a pessoa pode usá-la.
+Não use (ou avise que está fora do escopo atual) para: escrever carta de apresentação, simular entrevista, procurar vagas, enviar candidaturas. Se a pessoa pedir algo disso, diga que ainda não faz parte da CareerFlow e ofereça o que a Fase 1 cobre. Plano de carreira e alinhamento com o LinkedIn seguem pela seção "Limites desta versão" abaixo. Se houver outra skill instalada que faça o pedido, a pessoa pode usá-la.
 
 ## Princípios
 
@@ -143,7 +143,15 @@ Cores: Grafite `#111827`, Azul `#1E40AF`, Verde-azulado `#0D9488`, Vinho `#991B1
 
 ## Limites desta versão
 
-Fase 1 está implementada. As Fases 2 (LinkedIn, plano de desenvolvimento, cursos) e 3 (vagas, cartas, entrevistas, acompanhamento de candidaturas) estão apenas documentadas em [PHASE_2_INTEGRATIONS.md](references/PHASE_2_INTEGRATIONS.md) e [PHASE_3_EMPLOYABILITY.md](references/PHASE_3_EMPLOYABILITY.md). Não as apresente como funcionais. Ao fim de uma adaptação para vaga, você pode dizer que carta de apresentação e preparação para entrevista estão previstas para uma versão futura.
+A Fase 1 (currículo e ATS) está implementada. Na Fase 2, o **plano de carreira** já existe como a skill companheira `careerflow-plan`, e o alinhamento com o LinkedIn usa a skill `li-profile` do projeto linkedin-agent-skill quando ela está instalada (veja [PHASE_2_INTEGRATIONS.md](references/PHASE_2_INTEGRATIONS.md)). A Fase 3 (vagas, cartas, entrevistas, acompanhamento de candidaturas) está apenas documentada em [PHASE_3_EMPLOYABILITY.md](references/PHASE_3_EMPLOYABILITY.md); não a apresente como funcional. Ao fim de uma adaptação para vaga, você pode dizer que carta de apresentação e preparação para entrevista estão previstas para uma versão futura.
+
+### Oferecer o plano de carreira
+
+Depois da revisão final, ou de um relatório de honestidade com lacunas, ofereça em uma frase o plano de carreira ("posso montar um plano para fechar essas lacunas"). Só prossiga se a pessoa aceitar.
+
+- Se a skill `careerflow-plan` estiver instalada, use-a e entregue a ela somente o que a pessoa aprovar compartilhar: destino, itens `confirmed` ou `estimated` do currículo-base e as lacunas do relatório. Nunca itens `unconfirmed`.
+- Se não estiver instalada, diga que ela faz parte do projeto CareerFlow e que ainda não está disponível neste ambiente; não improvise um plano como se a skill tivesse rodado.
+- Se a pessoa pedir alinhamento com o LinkedIn: procure a skill `li-profile`. Se estiver instalada, leia o `SKILL.md` dela antes e peça consentimento antes de compartilhar qualquer trecho. Você nunca publica nem edita o perfil; a pessoa cola o texto na própria conta. Se não estiver instalada, diga que a integração não está ativa.
 
 ## Mapa das referências
 

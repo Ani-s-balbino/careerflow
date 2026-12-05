@@ -4,7 +4,8 @@
 
 ```text
 careerflow/                      repositório
-├── skill/careerflow/            pacote portátil (única fonte da skill)
+├── skill/careerflow/            skill de currículo e ATS (fonte única)
+├── skill/careerflow-plan/       skill de plano de carreira (fonte única; cita a careerflow)
 │   ├── SKILL.md                 fluxo central, curto, com links para as referências
 │   ├── references/              conhecimento carregado sob demanda
 │   ├── assets/templates/        especificações de modelos e paleta
@@ -28,7 +29,7 @@ Dados de candidatos não fazem parte de nenhuma dessas pastas. Ficam onde a pess
 
 ## Fonte única
 
-`skill/careerflow/` é o pacote mestre. Os instaladores copiam a pasta inteira para o diretório de cada agente; não há cópias editáveis dentro do repositório. Para atualizar várias instalações, rode o instalador de novo com `-Agent all` (ou `--agent all`): ele faz backup de cada cópia antes de substituir.
+`skill/careerflow/` e `skill/careerflow-plan/` são os pacotes mestres. As duas se ligam por texto: a `careerflow` oferece o plano ao fim e entrega só dados aprovados; a `careerflow-plan` devolve sugestões e nunca altera o currículo. Os instaladores copiam cada pasta inteira para o diretório de cada agente; não há cópias editáveis dentro do repositório. Para atualizar várias instalações, rode o instalador de novo com `-Agent all` (ou `--agent all`): ele faz backup de cada cópia antes de substituir.
 
 ## Scripts
 
@@ -40,7 +41,7 @@ Dados de candidatos não fazem parte de nenhuma dessas pastas. Ficam onde a pess
 
 ## Decisões registradas
 
-- **Avaliações em pastas em vez de `evals/evals.json`:** o Skill Creator atual trata `evals.json` como formato antigo e escreve um caso por pasta (formato lido por `claude plugin eval`). Os 12 cenários pedidos estão em `skill/careerflow/evals/`.
+- **Avaliações em pastas em vez de `evals/evals.json`:** o Skill Creator atual trata `evals.json` como formato antigo e escreve um caso por pasta (formato lido por `claude plugin eval`). Os 12 cenários da `careerflow` estão em `skill/careerflow/evals/` e os 3 da `careerflow-plan` em `skill/careerflow-plan/evals/`.
 - **Scripts extras (`check_contrast.py`, `extract_text.py`):** não estavam na árvore original. Foram incluídos porque a verificação de contraste de cores personalizadas e a conferência do texto exportado são passos que o fluxo pede e que se repetem em todo atendimento.
 - **Variante `#0F766E`:** o Verde-azulado `#0D9488` da paleta original tem contraste 3,7:1 sobre branco, abaixo do mínimo de 4,5:1 para texto. Mantido para títulos grandes e linhas; `#0F766E` (5,5:1) é usado para texto.
 - **Licença MIT:** escolhida pela mantenedora em 05/12/2026.

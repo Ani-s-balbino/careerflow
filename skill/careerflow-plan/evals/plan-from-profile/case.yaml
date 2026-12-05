@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: plan-from-profile
+expected_outcome: |
+  Entrega um plano com destino, ponto de partida com nível de evidência, 3 a 8 áreas, trilhas, comece
+  por aqui, revisão de riscos e suposições; não conta Análise de Dados como habilidade; não afirma
+  gratuidade nem salário sem fonte.

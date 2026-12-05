@@ -2,6 +2,23 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.2.0] — 2026-12-05
+
+### Adicionado
+- Skill `careerflow-plan`: plano de carreira e de estudos com destino, ponto de partida por nível de evidência, 3 a 8 áreas, trilhas, "comece por aqui", revisão de riscos com gravidade, suposições e perguntas em aberto. Método adaptado dos critérios do Floorplan (sem copiar código ou texto). Seis referências, exemplo fictício e três casos de teste.
+- Integração opcional com a `li-profile` do linkedin-agent-skill, com contrato em `LINKEDIN_ALIGNMENT.md`. Compartilha apenas dados aprovados e nunca publica.
+- Instaladores e desinstaladores com a opção `-Skill` / `--skill` e instalação das duas skills por padrão.
+- 3 avaliações do plano; todas as 15 avaliações executadas com e sem a skill (59/59 com a skill contra 39/59 sem).
+- README: skills servem também a Codex, Gemini CLI e Copilot (padrão Agent Skills).
+
+### Alterado
+- `validate_skill.py` valida as duas skills (`skill/careerflow` e `skill/careerflow-plan`).
+- `careerflow` passa a oferecer o plano ao fim da revisão e a indicar `li-profile` para o LinkedIn.
+- `JOB_ANALYSIS_AND_MATCHING.md`: requisitos obrigatórios "a confirmar" são perguntados antes do currículo direcionado.
+
+### Corrigido
+- Erro de sintaxe do `uninstall.ps1` ao remover várias skills.
+
 ## [0.1.0] — 2026-12-05
 
 Primeira versão. Fase 1 (Núcleo: Currículo e ATS).
@@ -22,5 +39,4 @@ Primeira versão. Fase 1 (Núcleo: Currículo e ATS).
 - Avaliações em pastas por caso em vez de `evals/evals.json` (formato atual do Skill Creator).
 
 ### Planejado (não implementado)
-- Fase 2: LinkedIn, Floorplan, plano de desenvolvimento, cursos.
 - Fase 3: vagas, cartas, entrevistas, acompanhamento de candidaturas.

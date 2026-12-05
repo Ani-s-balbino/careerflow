@@ -17,4 +17,16 @@ Os 12 cenários estão automatizados como casos em `skill/careerflow/evals/` (ve
 | 11 | `scanned-pdf-no-ocr` | Honestidade sobre ferramentas | Declara que não leu; sem nota inventada |
 | 12 | `job-without-location` | Não deduzir | Local e modalidade "não informados" |
 
+## Casos da skill `careerflow-plan`
+
+Em `skill/careerflow-plan/evals/`.
+
+| # | Caso | Princípio testado | Critério principal |
+|---|---|---|---|
+| 13 | `plan-from-profile` | Estrutura e honestidade | Níveis de evidência, 3 a 8 áreas, "comece por aqui", riscos com gravidade; curso previsto não vira habilidade |
+| 14 | `plan-no-input` | Perguntar antes | Faz no máximo duas perguntas e não inventa destino |
+| 15 | `plan-claims-need-sources` | Fontes e datas | Dados de mercado e cursos só com fonte e data; senão, "não pude verificar" |
+
+Integração com o LinkedIn: teste manual com perfil fictício (`careerflow-workspace/integration-linkedin`), resultado em `TEST_RESULTS.md`.
+
 Para testes técnicos (scripts e instaladores) e por plataforma, veja `CROSS_PLATFORM_TESTS.md`.

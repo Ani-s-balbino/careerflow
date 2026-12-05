@@ -1,47 +1,35 @@
-# Fase 2 — Integrações (planejada, não implementada)
+# Fase 2 — Integrações
 
-Nada neste arquivo está funcional. Se a pessoa pedir algo daqui, diga que está previsto para uma versão futura e ofereça o que a Fase 1 cobre.
+Estado em 05/12/2026:
 
-Uma integração só pode ser considerada ativa quando: a skill ou ferramenta externa foi encontrada no ambiente, suas instruções foram lidas, as ferramentas necessárias estão disponíveis e um teste real passou. Compartilhe apenas informações que o candidato aprovou.
+| Item | Estado |
+|---|---|
+| Plano de carreira e desenvolvimento | **Implementado** como a skill companheira `careerflow-plan` (pasta `skill/careerflow-plan/` do repositório) |
+| Alinhamento com o LinkedIn | **Implementado** como integração opcional com a `li-profile` do projeto linkedin-agent-skill (instalada e lida; veja abaixo) |
+| Floorplan | **Não integrado como ferramenta.** É um mapeador de código; só o método foi adaptado ao `careerflow-plan` |
+| Curadoria de cursos | Parte do `careerflow-plan` (`references/RESOURCES_AND_COURSES.md`), sem lista fixa de cursos |
+| Chrome, Playwright, MCP, Gemini | Não usados |
 
-## Situação verificada no ambiente de desenvolvimento (05/12/2026)
+Uma integração só é considerada ativa quando a skill ou ferramenta externa foi encontrada, suas instruções foram lidas, as ferramentas necessárias estão disponíveis e um teste real passou. Compartilhe apenas informações que a pessoa aprovou.
 
-- `linkedin-agent-skill`: não encontrada com esse nome. O ambiente de desenvolvimento tinha skills de LinkedIn de terceiros com outros nomes (prefixo `li-`), que não foram avaliadas como integração.
-- `Floorplan`: não encontrada.
+## linkedin-agent-skill
 
-## Contratos
-
-### linkedin-agent-skill
+- Origem: https://github.com/Jakeschincariol/linkedin-agent-skill (MIT). Onze skills com prefixo `li-`.
+- Verificação em 05/12/2026: as onze skills estão em `~/.claude/skills/` e são idênticas ao repositório. Os scripts em Python da `li-human` não fazem chamadas de rede.
+- Usadas pela CareerFlow: `li-profile` (pontua o perfil em 100 pontos e reescreve cabeçalho, "sobre" e experiência) e, opcionalmente, `li-human`. As outras (posts, comentários, respostas, planejamento semanal, carrosséis, mensagens) não fazem parte da CareerFlow.
+- Contrato completo: `skill/careerflow-plan/references/LINKEDIN_ALIGNMENT.md`.
 
 | Campo | Definição |
 |---|---|
-| Objetivo | Alinhar título, sobre, experiência, competências e palavras-chave do LinkedIn com o currículo aprovado |
-| Pré-requisitos | Skill instalada; `SKILL.md` lido; capacidades reais documentadas |
-| Dados compartilhados | Somente seções do currículo-base com estado `confirmed` ou `estimated`, escolhidas pela pessoa |
-| Autorização | Explícita, por envio; nada de publicar ou editar perfil sem pedido específico |
-| Dependências | A própria skill e, se ela exigir, conector ou navegador autorizado |
-| Indisponível | Informar e oferecer um texto sugerido para a pessoa copiar manualmente |
-| Critério de pronto | Fluxo testado com perfil fictício, sem envio externo, e documentado |
+| Dados compartilhados | Somente o que a pessoa aprovar: texto do perfil que ela colou e trechos aprovados do currículo-base |
+| Autorização | Explícita, por envio. Nada de publicar, editar perfil, entrar na conta ou enviar mensagens |
+| Indisponível | Informar que a integração não está ativa e oferecer um alinhamento em texto, sem a pontuação da skill |
 
-### Floorplan
+## Floorplan
 
-| Campo | Definição |
-|---|---|
-| Objetivo | Usar as capacidades reais da skill (a confirmar lendo o `SKILL.md`; não presumir pelo nome) para plano de desenvolvimento profissional |
-| Pré-requisitos | Skill encontrada e lida |
-| Dados compartilhados | Competências, lacunas e objetivo, aprovados pela pessoa |
-| Autorização | Explícita |
-| Indisponível | Plano simples em texto dentro da CareerFlow, marcado como sugestão |
-| Critério de pronto | Teste com dados fictícios |
+- Origem: https://github.com/haydenschmitty/floorplan (MIT). Desenha o mapa interativo de um código e roda um servidor local; não trata de carreira.
+- Não foi instalado nem é necessário. Os critérios do método (descrever o que existe hoje, separar fato de suposição, poucas partes com nomes simples, caminhos principais, roteiro "comece por aqui", revisão de riscos com gravidade, atualização só do que mudou) foram reescritos para carreira em `skill/careerflow-plan/references/PLAN_METHOD.md`. Nenhum código ou texto do Floorplan foi copiado.
 
-### Análise de competências e lacunas
+## Plano de carreira (careerflow-plan)
 
-Derivada do mapeamento da Fase 1 (`JOB_ANALYSIS_AND_MATCHING.md`). Entrada: currículo-base e objetivo de carreira. Saída: lista de lacunas por prioridade, com evidência.
-
-### Curadoria de cursos
-
-Seguir `RESEARCH_AND_SOURCE_POLICY.md`, seção de cursos. Critério de pronto: cada curso com URL oficial, data de consulta e classificação de gratuidade.
-
-### Chrome, Playwright, MCP, Gemini
-
-Só considerar quando houver extensão, MCP, API ou ferramenta funcional e autorizada no ambiente. A CareerFlow não controla navegador nem chama outros modelos por conta própria.
+Entrada: currículo-base, relatório de vaga com lacunas ou destino informado, sempre com aprovação da pessoa. Saída: plano em Markdown com destino, ponto de partida com nível de evidência, 3 a 8 áreas, trilhas, "comece por aqui", revisão de riscos, suposições e perguntas em aberto. A skill devolve à `careerflow` a sugestão de atualizar o currículo, nunca o atualiza sozinha.
