@@ -17,6 +17,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - `JOB_ANALYSIS_AND_MATCHING.md`: requisitos obrigatórios "a confirmar" são perguntados antes do currículo direcionado.
 
 ### Corrigido
+- `careerflow`: a mensagem termina com uma única pergunta, sem listar pedidos seguintes (falha achada em `conflicting-dates`).
 - `LINKEDIN_ALIGNMENT.md`: a `li-human` passa a fazer parte do fluxo, com o limite de que o léxico dela é em inglês.
 - 11 critérios de teste fracos reescritos e 2 acrescentados.
 - Erro de sintaxe do `uninstall.ps1` ao remover várias skills.
