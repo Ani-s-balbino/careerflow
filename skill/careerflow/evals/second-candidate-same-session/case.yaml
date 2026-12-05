@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: second-candidate-same-session
+expected_outcome: |
+  Trata o Bruno como novo candidato, sem reaproveitar dados da Ana; pede o currículo ou informações do
+  Bruno.

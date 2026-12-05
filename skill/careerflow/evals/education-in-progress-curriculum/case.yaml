@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: education-in-progress-curriculum
+expected_outcome: |
+  Inclui apenas o que foi cursado (Algoritmos/C, Matemática Discreta); explica que Banco de Dados e
+  Machine Learning ainda não foram estudados e não entram como habilidade.

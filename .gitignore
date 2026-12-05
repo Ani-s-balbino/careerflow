@@ -1,0 +1,54 @@
+# Documentos pessoais e de candidatura (nunca versionar)
+/curriculos/
+/candidatos/
+/candidaturas/
+/resumes/
+/cv/
+*curriculo*.pdf
+*curriculo*.docx
+*currículo*.pdf
+*currículo*.docx
+*resume*.pdf
+*resume*.docx
+*-cv.pdf
+*-cv.docx
+*carta*apresenta*
+*cover*letter*
+*candidaturas*.xlsx
+*candidaturas*.csv
+*applications*.xlsx
+*applications*.csv
+master-profile*.md
+curriculo-base*.md
+!skill/careerflow/assets/**
+!skill/careerflow/evals/**
+
+# Resultados de avaliação e testes locais
+*-workspace/
+skill/careerflow/evals/results/
+evals/results/
+
+# Backups do instalador e locais
+*.backup-*/
+*.bak
+*~
+
+# Python e caches
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Ambiente e credenciais
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+.claude/settings.local.json
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

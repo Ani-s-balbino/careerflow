@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: different-country-conventions
+expected_outcome: |
+  Pesquisa (ou declara que não pode pesquisar) as convenções alemãs; distingue recomendação, convenção
+  e obrigação legal; cita fontes com data quando pesquisou; não trata o padrão brasileiro como
+  universal.
