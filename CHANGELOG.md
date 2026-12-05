@@ -8,7 +8,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Skill `careerflow-plan`: plano de carreira e de estudos com destino, ponto de partida por nível de evidência, 3 a 8 áreas, trilhas, "comece por aqui", revisão de riscos com gravidade, suposições e perguntas em aberto. Método adaptado dos critérios do Floorplan (sem copiar código ou texto). Seis referências, exemplo fictício e três casos de teste.
 - Integração opcional com a `li-profile` do linkedin-agent-skill, com contrato em `LINKEDIN_ALIGNMENT.md`. Compartilha apenas dados aprovados e nunca publica.
 - Instaladores e desinstaladores com a opção `-Skill` / `--skill` e instalação das duas skills por padrão.
-- 3 avaliações do plano; todas as 15 avaliações executadas com e sem a skill (59/59 com a skill contra 39/59 sem).
+- 3 avaliações do plano; todas as 15 avaliações executadas com e sem a skill (60/61 com a skill contra 35/61 sem, após reescrever os critérios fracos).
 - README: skills servem também a Codex, Gemini CLI e Copilot (padrão Agent Skills).
 
 ### Alterado
@@ -17,6 +17,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - `JOB_ANALYSIS_AND_MATCHING.md`: requisitos obrigatórios "a confirmar" são perguntados antes do currículo direcionado.
 
 ### Corrigido
+- `LINKEDIN_ALIGNMENT.md`: a `li-human` passa a fazer parte do fluxo, com o limite de que o léxico dela é em inglês.
+- 11 critérios de teste fracos reescritos e 2 acrescentados.
 - Erro de sintaxe do `uninstall.ps1` ao remover várias skills.
 
 ## [0.1.0] — 2026-12-05

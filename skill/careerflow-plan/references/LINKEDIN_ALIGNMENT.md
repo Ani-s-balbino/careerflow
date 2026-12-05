@@ -4,7 +4,7 @@
 
 A CareerFlow usa as skills do projeto **linkedin-agent-skill** (https://github.com/Jakeschincariol/linkedin-agent-skill, licença MIT, 11 skills com prefixo `li-`). Em 05/12/2026 elas estão instaladas no ambiente de desenvolvimento e foram lidas: `li-profile` pontua o perfil em 100 pontos e reescreve cabeçalho, "sobre" e experiência; `li-human` remove sinais de texto de IA; as demais cuidam de posts, comentários, respostas e planejamento semanal.
 
-Para esta integração só importam `li-profile` e, se a pessoa quiser revisar textos, `li-human`. As demais não fazem parte do plano de carreira.
+Para esta integração importam `li-profile` e `li-human`. As demais não fazem parte do plano de carreira.
 
 ## Antes de usar
 
@@ -18,6 +18,8 @@ Para esta integração só importam `li-profile` e, se a pessoa quiser revisar t
 - Compare o perfil com o currículo aprovado e com o destino do plano: cargo, resumo, competências, datas e palavras-chave devem contar a mesma história, e nada pode afirmar algo que o currículo-base não comprove.
 - Aponte divergências e proponha o texto. A pessoa copia e cola na própria conta.
 - Se for usar a pontuação da `li-profile`, diga que ela é do projeto dela, não da CareerFlow, e que as duas notas não se comparam.
+- Antes de mostrar os textos novos, passe-os pela `li-human` (a `li-profile` manda fazer isso). Com Python disponível, rode `humanize.py` e depois `detect.py` da pasta da skill, sobre um arquivo temporário com os textos. Sem Python, diga que a revisão automática não rodou.
+- Limite da `li-human`: o léxico dela é em inglês. Ela remove caracteres invisíveis e travessões, mas não reconhece clichês em português (como "dedicada e proativa") e mede contrações em inglês, então a nota dela em texto português tende a ficar em REVIEW por causa do item de voz. Releia você mesma as frases de efeito, não force a nota e diga isso à pessoa.
 
 ## O que nunca fazer
 
@@ -28,4 +30,4 @@ Para esta integração só importam `li-profile` e, se a pessoa quiser revisar t
 
 ## Critério de integração funcional
 
-Considerada funcional quando, com um perfil fictício, a `li-profile` foi encontrada, lida e executada com texto aprovado, sem nenhuma ação externa. Estado atual e resultado do teste em `tests/TEST_RESULTS.md` do repositório.
+Considerada funcional quando, com um perfil fictício, a `li-profile` foi encontrada, lida e executada com texto aprovado, sem nenhuma ação externa. Estado atual e resultado do teste em `tests/TEST_RESULTS.md` do repositório. A `li-human` foi executada no teste de 05/12/2026 (veja o resultado lá).
