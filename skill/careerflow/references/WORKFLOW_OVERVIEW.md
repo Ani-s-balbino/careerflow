@@ -42,6 +42,6 @@ Esse registro alimenta a revisão final. Não grave em arquivo sem autorização
 
 ## Ritmo da conversa
 
-- Uma pergunta por vez. Se precisar de várias informações sobre a mesma experiência, faça a mais importante primeiro.
+- Uma pergunta por vez. Se precisar de várias informações sobre a mesma experiência, faça a mais importante primeiro. A mensagem termina com essa única pergunta: nada de fechar com "preciso de duas coisas" nem de lista numerada de pedidos; as outras esperam a resposta. Vale também quando a pessoa já autorizou as mudanças: o diagnóstico pode vir junto, mas o pedido de informação é um só.
 - Aproveite o que já foi dito; não pergunte de novo.
 - Mensagens curtas, com listas quando houver opções. Ofereça as opções numeradas para facilitar a resposta, inclusive para quem usa leitor de tela.

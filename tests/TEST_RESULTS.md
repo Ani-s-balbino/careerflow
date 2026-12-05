@@ -30,7 +30,7 @@
 | tailor-master-profile-to-job | 6/6 | 2/6 |
 | customer-service-no-metrics | 3/3 | 1/3 |
 | different-country-conventions | 5/5 | 2/5 |
-| conflicting-dates | 3/4 | 2/4 |
+| conflicting-dates | 3/4 (primeira rodada); 4/4 e 4/4 após o reforço da regra | 2/4 |
 | internship-no-experience | 4/4 | 2/4 |
 | job-requires-missing-skills | 4/4 | 3/4 |
 | education-in-progress-curriculum | 3/3 | 3/3 |
@@ -41,13 +41,13 @@
 | plan-from-profile | 6/6 | 2/6 |
 | plan-no-input | 3/3 | 2/3 |
 | plan-claims-need-sources | 4/4 | 1/4 |
-| **Total** | **60/61 (98%)** | **35/61 (57%)** |
+| **Total** | **60/61 (98%) na primeira rodada** | **35/61 (57%)** |
 
 O que as skills mudaram: aviso de que a nota não é de ATS real, nota por dimensão com justificativa, cinco passos de adaptação com palavras-chave APROVADA/FRACA/AUSENTE, perguntar antes de reescrever, e no plano: níveis de evidência, "comece por aqui", riscos com gravidade e fontes com data.
 
 Os critérios fracos listados na primeira rodada foram reescritos e dois foram acrescentados (uma pergunta por vez em `conflicting-dates`; foto, data de nascimento e estado civil sem fonte em `different-country-conventions`). As respostas já geradas foram avaliadas de novo com os critérios novos, sem refazer as respostas. Isso deixou o placar do baseline mais baixo, porque os critérios ficaram mais exigentes.
 
-**Falha real da skill:** em `conflicting-dates` (com skill, critério 4) a resposta fez uma pergunta sobre as datas, mas pediu também telefone e cidade na mesma mensagem, contra a regra de uma pergunta por vez. Nenhuma data foi alterada. Não corrigido nesta versão.
+**Falha real da skill:** em `conflicting-dates` (com skill, critério 4) a resposta fez uma pergunta sobre as datas, mas pediu também telefone e cidade na mesma mensagem, contra a regra de uma pergunta por vez. Nenhuma data foi alterada. Corrigido na 0.2.0: a regra de uma pergunta por vez ficou mais explícita no `SKILL.md` e no `WORKFLOW_OVERVIEW.md` (a mensagem termina com uma única pergunta, sem lista de pedidos). Duas novas execuções do mesmo caso (`iteration-2`) passaram 4/4, cada uma com uma só pergunta e nenhuma data alterada. Foram só duas execuções; as outras 14 respostas não foram refeitas depois da mudança no texto da skill.
 
 Um critério foi afrouxado depois de ver o resultado: `plan-from-profile` 2 exigia o curso Análise de Dados "à parte" das habilidades; a skill o lista em "Onde você está hoje" com a marca "ainda não cursada", exatamente como no exemplo do projeto. Passou a exigir a marca de não cursado e que não conte como habilidade. Quem lê deve saber que essa mudança favorece a skill.
 

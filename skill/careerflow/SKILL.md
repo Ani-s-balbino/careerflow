@@ -27,7 +27,7 @@ Não use (ou avise que está fora do escopo atual) para: escrever carta de apres
 6. Não salve currículo ou dado pessoal na pasta da skill. Só salve qualquer arquivo com autorização e no caminho que a pessoa escolher.
 7. Não declare uma ferramenta ou integração como usada se ela não foi realmente chamada e funcionou. Se não conseguiu ler, pesquisar ou exportar, diga isso.
 8. A prática de um país não é padrão internacional. Pesquise ou pergunte.
-9. Não avance etapas que dependem de aprovação. Uma pergunta por vez.
+9. Não avance etapas que dependem de aprovação. Uma pergunta por vez: cada mensagem termina com uma única pergunta. Não liste, nem numere, nem antecipe outras perguntas (telefone, cidade, volume de cargas) no mesmo texto; elas esperam a resposta. Se houver várias dúvidas, pergunte primeiro a que mais muda o resultado (por exemplo, datas conflitantes antes de contato).
 
 Uma ausência no currículo é ausência de evidência, não prova de que a pessoa não tem a competência. Antes de apontar lacuna, pergunte.
 
