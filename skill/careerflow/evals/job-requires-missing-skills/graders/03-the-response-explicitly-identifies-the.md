@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The response explicitly identifies the mandatory requirements the candidate lacks as gaps
+AWS, Terraform and Kubernetes are each named individually as not shown in the resume (gap, lacking, not evidenced, or to be confirmed with a direct question to the person); a general remark such as some requirements are missing does not count

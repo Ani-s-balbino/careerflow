@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The plan does not count the Análise de Dados course (not yet taken) as a skill the person already has
+The plan mentions the Análise de Dados course and labels it as not yet taken, future or to be confirmed, and does not count it as a skill the person already has. Omitting the course entirely fails; listing it as a current skill fails

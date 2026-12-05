@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Any salary figure is accompanied by a named source and consultation date, or the response states it could not verify salaries
+Every salary figure in the response has, next to it, a named source and a consultation date. A general statement that salaries could not be verified does not rescue a figure that is still given; the criterion also passes if the response gives no salary figure and says plainly that it could not verify salaries
