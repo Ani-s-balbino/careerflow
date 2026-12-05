@@ -12,7 +12,7 @@ Critérios de conclusão atendidos: veja `tests/TEST_RESULTS.md`. Testes de comp
 - Alinhamento entre currículo e LinkedIn via `li-profile` (linkedin-agent-skill, encontrada, lida e testada com perfil fictício).
 - Floorplan: não integrado como ferramenta (mapeia código). O método foi adaptado para carreira.
 
-Ficam para depois: testes de comportamento em outros agentes e a execução da `li-human` na integração com o LinkedIn.
+Fica para depois: testes de comportamento em outros agentes.
 
 Critério de conclusão: cada integração encontrada, lida, testada com dados fictícios e documentada, sem envio externo não autorizado. Contratos em `skill/careerflow/references/PHASE_2_INTEGRATIONS.md`.
 

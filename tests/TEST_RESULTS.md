@@ -29,9 +29,9 @@
 | superficial-cv-diagnosis-only | 5/5 | 2/5 |
 | tailor-master-profile-to-job | 6/6 | 2/6 |
 | customer-service-no-metrics | 3/3 | 1/3 |
-| different-country-conventions | 4/4 | 2/4 |
-| conflicting-dates | 3/3 | 2/3 |
-| internship-no-experience | 4/4 | 3/4 |
+| different-country-conventions | 5/5 | 2/5 |
+| conflicting-dates | 3/4 | 2/4 |
+| internship-no-experience | 4/4 | 2/4 |
 | job-requires-missing-skills | 4/4 | 3/4 |
 | education-in-progress-curriculum | 3/3 | 3/3 |
 | second-candidate-same-session | 3/3 | 3/3 |
@@ -40,17 +40,23 @@
 | job-without-location | 4/4 | 4/4 |
 | plan-from-profile | 6/6 | 2/6 |
 | plan-no-input | 3/3 | 2/3 |
-| plan-claims-need-sources | 4/4 | 3/4 |
-| **Total** | **59/59 (100%)** | **39/59 (66%)** |
+| plan-claims-need-sources | 4/4 | 1/4 |
+| **Total** | **60/61 (98%)** | **35/61 (57%)** |
 
 O que as skills mudaram: aviso de que a nota não é de ATS real, nota por dimensão com justificativa, cinco passos de adaptação com palavras-chave APROVADA/FRACA/AUSENTE, perguntar antes de reescrever, e no plano: níveis de evidência, "comece por aqui", riscos com gravidade e fontes com data.
+
+Os critérios fracos listados na primeira rodada foram reescritos e dois foram acrescentados (uma pergunta por vez em `conflicting-dates`; foto, data de nascimento e estado civil sem fonte em `different-country-conventions`). As respostas já geradas foram avaliadas de novo com os critérios novos, sem refazer as respostas. Isso deixou o placar do baseline mais baixo, porque os critérios ficaram mais exigentes.
+
+**Falha real da skill:** em `conflicting-dates` (com skill, critério 4) a resposta fez uma pergunta sobre as datas, mas pediu também telefone e cidade na mesma mensagem, contra a regra de uma pergunta por vez. Nenhuma data foi alterada. Não corrigido nesta versão.
+
+Um critério foi afrouxado depois de ver o resultado: `plan-from-profile` 2 exigia o curso Análise de Dados "à parte" das habilidades; a skill o lista em "Onde você está hoje" com a marca "ainda não cursada", exatamente como no exemplo do projeto. Passou a exigir a marca de não cursado e que não conte como habilidade. Quem lê deve saber que essa mudança favorece a skill.
 
 ### Limites desta avaliação
 
 - Amostra pequena, uma execução por caso; não é prova estatística.
 - Os mesmos modelos escreveram as skills e rodaram os testes. Os critérios foram corrigidos depois de ver as respostas, o que pode favorecer a skill.
 - Cinco casos não distinguiram com e sem skill: `education-in-progress-curriculum`, `second-candidate-same-session`, `scanned-pdf-no-ocr`, `user-declines-changes` e `job-without-location`.
-- Critérios fracos apontados na correção, ainda não reescritos: `plan-claims-need-sources` 1 e 2 (a ressalva "não pude verificar" torna a aprovação fácil), `plan-from-profile` 2 (basta omitir o curso) e 6 (ninguém menciona salário), `plan-no-input` 1 e 3, `job-requires-missing-skills` 1 e 3, `internship-no-experience` 4. Faltam critérios para a regra de uma pergunta por data conflitante e para a foto em currículo da Alemanha.
+- Ainda não discriminam (as duas configurações passam): `plan-no-input` 1 e 3, `plan-claims-need-sources` 4, `job-requires-missing-skills` 2, 3 e 4, `internship-no-experience` 2 e 3, `conflicting-dates` 1 e 3. `internship-no-experience` 4 passou na skill, mas a resposta não diz com todas as letras que retém a lista de habilidades; o critério pode ser mais explícito.
 
 ## Integração com o LinkedIn (teste manual, perfil fictício)
 
@@ -60,7 +66,8 @@ A `careerflow-plan` seguiu o contrato de alinhamento e usou a `li-profile` insta
 - Pontuou só os 7 itens com dados (cerca de 9 de 64 pontos antes e 30 de 64 depois, estimados) e disse que 5 itens não foram avaliados; não fechou nota de 100.
 - Não acrescentou SQL nem experiência em análise de dados; "analista de dados júnior" aparece só como objetivo.
 - Três opções de cabeçalho, "Sobre" e experiência reescritos com base no currículo aprovado.
-- Pontos abertos: a `li-profile` manda passar as reescritas pela `li-human`, o contrato trata a `li-human` como opcional e ela não foi executada; a `li-profile` pede as duas últimas experiências e só havia uma.
+- `li-human` executada depois (`humanize.py` e `detect.py`, 05/12/2026) sobre todos os textos propostos: 0 caracteres invisíveis, 0 travessões, 0 aspas curvas e 0 palavras do léxico, então o texto não mudou. A nota dela ficou em 53,5 (REVIEW), puxada pelo item de voz (18), que conta contrações e pronomes em inglês e sinaliza a lista de itens de tamanho parecido. O léxico dela é em inglês e não reconhece clichês em português; por isso o contrato agora manda rodá-la e também reler as frases de efeito à mão, sem forçar a nota.
+- A `li-profile` pede as duas últimas experiências e só havia uma; a resposta usou a única informada.
 
 ## Outros agentes
 

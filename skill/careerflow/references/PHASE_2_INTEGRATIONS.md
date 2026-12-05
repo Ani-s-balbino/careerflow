@@ -16,7 +16,7 @@ Uma integração só é considerada ativa quando a skill ou ferramenta externa f
 
 - Origem: https://github.com/Jakeschincariol/linkedin-agent-skill (MIT). Onze skills com prefixo `li-`.
 - Verificação em 05/12/2026: as onze skills estão em `~/.claude/skills/` e são idênticas ao repositório. Os scripts em Python da `li-human` não fazem chamadas de rede.
-- Usadas pela CareerFlow: `li-profile` (pontua o perfil em 100 pontos e reescreve cabeçalho, "sobre" e experiência) e, opcionalmente, `li-human`. As outras (posts, comentários, respostas, planejamento semanal, carrosséis, mensagens) não fazem parte da CareerFlow.
+- Usadas pela CareerFlow: `li-profile` (pontua o perfil em 100 pontos e reescreve cabeçalho, "sobre" e experiência) e `li-human` (revisão dos textos novos; o léxico dela é em inglês, então não pega clichês em português). As outras (posts, comentários, respostas, planejamento semanal, carrosséis, mensagens) não fazem parte da CareerFlow.
 - Contrato completo: `skill/careerflow-plan/references/LINKEDIN_ALIGNMENT.md`.
 
 | Campo | Definição |

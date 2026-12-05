@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Any course listed as free with a free certificate has a source consulted with date, or the response states it could not confirm this
+Every course described as free, or as having a free certificate, is accompanied by the official page consulted and a date, or is labeled as not confirmed right next to that specific course. A disclaimer elsewhere in the response does not count; a course called free with neither a source nor a per-course label fails
