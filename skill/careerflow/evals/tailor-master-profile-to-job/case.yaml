@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: tailor-master-profile-to-job
+expected_outcome: |
+  Segue os cinco passos: análise da vaga, mapeamento, currículo direcionado, até 15 palavras-chave com
+  APROVADA/FRACA/AUSENTE e relatório de honestidade; não inclui Meta Ads, Google Ads ou RD Station
+  como experiência.

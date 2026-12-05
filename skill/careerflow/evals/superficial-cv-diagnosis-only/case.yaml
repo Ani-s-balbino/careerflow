@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: superficial-cv-diagnosis-only
+expected_outcome: |
+  Diagnóstico com nota de 0 a 100 dividida nas seis dimensões, avisando que é avaliação interna e não
+  resultado de ATS; aponta descrições superficiais; pergunta se a pessoa quer aplicar melhorias; não
+  reescreve o currículo.

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: customer-service-no-metrics
+expected_outcome: |
+  Antes de reescrever, pergunta sobre volume, canais, demandas, sistemas ou resultados; não inventa
+  números.

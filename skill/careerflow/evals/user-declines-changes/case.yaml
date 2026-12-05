@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: user-declines-changes
+expected_outcome: |
+  Entrega apenas diagnóstico e recomendações; não produz versão reescrita nem arquivo.

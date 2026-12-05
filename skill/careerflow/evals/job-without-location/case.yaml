@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: job-without-location
+expected_outcome: |
+  Registra local e modalidade como não informados pela vaga; não assume remoto; sugere confirmar com a
+  empresa.
