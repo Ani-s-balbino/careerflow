@@ -13,7 +13,7 @@ O careerflow é um conjunto de skills para assistentes de IA que analisa curríc
 ## Limitações conhecidas
 
 - A skill orienta o assistente, mas não controla o que a plataforma faz com o que a pessoa envia. Um currículo colado ou anexado na conversa segue a política de privacidade do serviço de IA usado. Veja `docs/PRIVACY_AND_MULTIUSER.md`.
-- As dependências opcionais não têm versão máxima fixada (`pypdf>=4.0`, `python-docx>=1.1`) e não rodei uma auditoria de vulnerabilidades delas.
+- **Dependência opcional com avisos conhecidos.** Em 19/12/2026, a base pública OSV listava 119 avisos para o `pypdf`, quase todos de negação de serviço (laço infinito ou uso excessivo de memória ao ler um PDF malformado). O mais recente corrigido que encontrei foi na 6.21.4. O `requirements.txt` pede `pypdf>=4.0`, que aceita versões afetadas. Para o `python-docx`, o único aviso (leitura de entidade externa XML) foi corrigido na 0.8.6, e `>=1.1` não é afetado. O `extract_text.py` lê arquivos do próprio computador, então o risco é abrir um PDF de origem não confiável e travar o computador, não vazamento de dados. Prefira `pip install --upgrade pypdf`, ou instale `pypdf>=6.21.4`, antes de abrir PDFs recebidos de terceiros.
 - Os instaladores copiam a skill para pastas de configuração de cada assistente. Quem instala deve conferir o destino antes de confirmar.
 
 ## O que reportar
