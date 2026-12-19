@@ -1,8 +1,9 @@
 # Dependências OPCIONAIS da CareerFlow.
 # A skill funciona sem elas; os scripts avisam quando faltam e não instalam nada sozinhos.
-# Python 3.8 ou mais recente.
+# Python 3.8 ou mais recente para os scripts. O pypdf 6.21.4 exige Python 3.9 ou mais recente; em Python 3.8 o
+# pypdf não é instalado por este arquivo (não existe versão corrigida para ele) e a leitura de PDF fica indisponível.
 #
 # Instalação (opcional):  python -m pip install -r requirements.txt
 
-pypdf>=4.0          # extract_text.py: ler e conferir PDFs
-python-docx>=1.1    # extract_text.py: ler e conferir DOCX
+pypdf>=6.21.4; python_version >= "3.9"   # extract_text.py: ler e conferir PDFs (versões anteriores têm avisos de segurança)
+python-docx>=1.1                         # extract_text.py: ler e conferir DOCX

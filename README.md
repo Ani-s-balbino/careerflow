@@ -108,7 +108,7 @@ Currículos reais nunca ficam no repositório nem na pasta da skill. Mais em [do
 | Item | Para quê |
 |---|---|
 | Python 3.8 ou mais recente | Rodar os scripts da skill |
-| `pypdf` | Ler e conferir PDF (`extract_text.py`) |
+| `pypdf` 6.21.4 ou mais recente, com Python 3.9 ou mais recente | Ler e conferir PDF (`extract_text.py`) |
 | `python-docx` | Ler e conferir DOCX (`extract_text.py`) |
 | Busca na web no agente | Pesquisar convenções de outros países |
 | Ferramenta de geração de DOCX/PDF no agente | Exportar nesses formatos |
