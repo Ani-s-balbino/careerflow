@@ -1,11 +1,25 @@
 # Segurança
 
-O careerflow é um conjunto de skills para assistentes de IA que analisa currículos e planeja carreira. Esses documentos têm dados pessoais, então o cuidado com privacidade é central.
+O careerflow é um conjunto de skills para assistentes de IA que analisa currículos e planeja carreira. Esses documentos têm dados pessoais, então o cuidado com privacidade é central. Esta revisão foi feita em 19/12/2026, lendo o código do repositório. Não houve auditoria de segurança independente nem teste de intrusão.
+
+## Como o projeto funciona
+
+- As skills são arquivos de instruções (`skill/careerflow/SKILL.md` e `skill/careerflow-plan/SKILL.md`) com referências, modelos e cenários de avaliação. Os exemplos do repositório são fictícios.
+- Os scripts de `install/` (`install.ps1`, `install.sh`, `uninstall.ps1`, `uninstall.sh`) e o `skill/careerflow/scripts/extract_text.py` não têm chamadas de rede: não encontrei neles comando de download nem execução de código vindo da internet.
+- O `extract_text.py` lê arquivos DOCX e PDF no próprio computador. Ele usa as bibliotecas opcionais `pypdf` e `python-docx`, listadas em `requirements.txt`. Os scripts avisam quando elas faltam e não instalam nada sozinhos.
+- O desinstalador em Bash (`uninstall.sh`) confere o nome da pasta e o campo `name:` do `SKILL.md` antes de remover e pede confirmação, a menos que a pessoa use a opção que dispensa a pergunta. Não li a versão em PowerShell com o mesmo cuidado.
+- O `.gitignore` bloqueia padrões comuns de currículos, cartas de apresentação e planilhas de candidaturas, para que documentos pessoais não sejam versionados por engano.
+
+## Limitações conhecidas
+
+- A skill orienta o assistente, mas não controla o que a plataforma faz com o que a pessoa envia. Um currículo colado ou anexado na conversa segue a política de privacidade do serviço de IA usado. Veja `docs/PRIVACY_AND_MULTIUSER.md`.
+- As dependências opcionais não têm versão máxima fixada (`pypdf>=4.0`, `python-docx>=1.1`) e não rodei uma auditoria de vulnerabilidades delas.
+- Os instaladores copiam a skill para pastas de configuração de cada assistente. Quem instala deve conferir o destino antes de confirmar.
 
 ## O que reportar
 
 - Instrução ou script que possa levar o assistente a enviar currículos, dados pessoais ou chaves a terceiros sem aviso.
-- Script de instalação que baixe ou execute código sem verificação ou sem confirmação.
+- Script de instalação ou desinstalação que baixe ou execute código sem verificação, ou que remova pastas além da skill.
 - Exemplo que contenha dado pessoal real em vez de dado fictício.
 - Credencial, token ou dado pessoal publicado por engano.
 
